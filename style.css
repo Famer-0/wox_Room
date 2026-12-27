@@ -1,0 +1,40 @@
+:root {
+    --bg-color: #494655;
+    --surface-color: #242526;
+    --text-color: #d5d3cf;
+    --muted-color: #92918e;
+    --border-color: #222020;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+}
+header {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 20px 40px;
+}
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+#categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+#catefories a {
+    padding: 30px;
+    min-height: 100px;
+    border: 2px solid var(--border-color);
+    background-color: var(--surface-color);
+}
+#intro {
+    padding: 80px 0;
+}
