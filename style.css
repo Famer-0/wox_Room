@@ -1,40 +1,161 @@
+/*  01. Variables */
 :root {
+    /* colors */
     --bg-color: #494655;
     --surface-color: #242526;
     --text-color: #d5d3cf;
-    --muted-color: #92918e;
+    --muted-color: #bebcc0;
     --border-color: #222020;
+
+    /* fonts */
+    --font-main: Georgia, serif;
+    --font-mono: "IBM Plex Mono", monospace;
+
+    /* layout */
+    --content-width: 1000px;
+    --page-padding: 24px;
 }
+
+/* 02. reset & base */
 * {
     box-sizing: border-box;
 }
+
 body {
     background-color: var(--bg-color);
     color: var(--text-color);
     margin: 0;
+    font-family: var(--font-main);
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
+
+/* 03. global elements */
+a {
+    color: var(--text-color);
+    text-decoration: none;
+    transition: color 0.2s ease;
+ }
+
+
+a:visited {
+    color: var(--text-color);
+}
+
+a:hover {
+    color: #ffffff;
+}
+
+
+/* 04. layout */
+header,
+main,
+footer {
+    width: calc(100% - 2 * var(--page-padding));
+    max-width: var(--content-width);
+    margin-inline: auto;
+}
+
+main {
+    flex: 1;
+}
+
+/* 05. header & navigation */
 header {
     display: flex;
     justify-content: space-around;
     align-items: center;
-    padding: 20px 40px;
+    padding: 20px 0;
 }
-main {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 0 24px;
+
+nav {
+    font-family: var(--font-mono);
+    font-size: 12px;
 }
+
+/* 06. introduction*/
+#intro {
+    padding: 80px 0;
+}
+
+#intro h1 {
+    font-size: clamp(36px, 6vw, 80px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+}
+
+/* 07. categories */
 #categories {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
-#catefories a {
-    padding: 30px;
-    min-height: 100px;
-    border: 2px solid var(--border-color);
-    background-color: var(--surface-color);
+
+#categories a {
+    padding: 16px 0;
+    min-height: auto;
+    border-top: 1px solid var(--muted-color);
+    background-color: transparent;
+    font-size: 24px;
 }
-#intro {
-    padding: 80px 0;
+
+/* 08. footer */
+footer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    margin-top: 40px;
+    padding: 20px 0;
+
+    border-top: 1px solid var(--muted-color);
+    color: var(--muted-color);
+
+    font-family: var(--font-mono);
+    font-size:11px;
+
 }
+
+.footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.footer-info,
+.footer-note{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.footer-status{
+    padding: 4px 8px;
+    border: 1px solid var(--muted-color);
+}
+
+.footer-note span:last-child{
+    font-style: italic;
+}
+
+.footer-end {
+    align-self: flex-end;
+}
+
+/* 09. responsive*/
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 20px;
+    }
+    .footer-row {
+        flex-wrap: wrap;
+    }
+}
+/* 10. experiments */
